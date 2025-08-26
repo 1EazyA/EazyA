@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EazyA — עבודות, סיכומים ובגרויות בעזרת AI</title>
+  <meta name="description" content="EazyA — כותבים עבורך עבודות לבגרות, סיכומים, ומטלות הגשה בעזרת AI ובקרה אנושית. שירות מהיר, אמין ודיסקרטי, עם ליווי צמוד בווצאפ." />
+  <meta property="og:title" content="EazyA — עבודות, סיכומים ובגרויות בעזרת AI" />
+  <meta property="og:description" content="שירות כתיבה חכם ומהיר לבגרויות ומטלות הגשה. שקיפות מלאה, מחירים הוגנים ותוצאה מדויקת." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230f172a'/%3E%3Ctext x='50' y='58' font-family='Arial' font-size='42' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E"/>
+  <style>
+    /* ============ Reset & Base ============ */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;line-height:1.6;color:#0f172a;background:var(--bg,#0b1220);}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    :root{
+      --brand:#2563eb; /* blue-600 */
+      --brand-2:#22c55e; /* green-500 */
+      --ink:#0f172a; /* slate-900 */
+      --muted:#475569; /* slate-600 */
+      --card:#0f172a; /* dark card bg */
+      --bg:#0b1220; /* page bg */
+      --surface:#111827; /* panels */
+      --soft:#1f2937; /* borders */
+      --ring:#60a5fa;
+      --ok:#10b981;--warn:#f59e0b;--bad:#ef4444;
+    }
+    .light{--bg:#f8fafc;--surface:#ffffff;--card:#ffffff;--ink:#0b1220;--muted:#475569;--soft:#e5e7eb}
+
+    /* ============ Layout Helpers ============ */
+    .container{max-width:1100px;margin:auto;padding:0 20px}
+    .grid{display:grid;gap:24px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;font-weight:700;border:1px solid transparent;transition:.2s;background:var(--brand);color:#fff}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+    .btn.secondary{background:transparent;border-color:#334155;color:#e2e8f0}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#0b2a5a;color:#bfdbfe;border:1px solid #1e3a8a;font-size:12px}
+    .card{background:var(--surface);border:1px solid #1f2937;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(2,6,23,.35)}
+    .shadow-soft{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+    .pill{border-radius:999px}
+    .muted{color:#94a3b8}
+    .center{text-align:center}
+
+    /* ============ Topbar ============ */
+    header{position:sticky;top:0;background:rgba(11,18,32,.8);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid #202838;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900}
+    .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#9333ea);display:grid;place-items:center;color:#fff;font-weight:900}
+    nav a{padding:10px;border-radius:10px;color:#cbd5e1}
+    nav a:hover{background:#0b1a33}
+
+    /* ============ Hero ============ */
+    .hero{position:relative;overflow:hidden;padding:90px 0;background:radial-gradient(1200px 600px at 80% -20%,rgba(37,99,235,.25),transparent),radial-gradient(900px 500px at -10% 20%,rgba(34,197,94,.18),transparent)}
+    .hero .title{font-size:44px;line-height:1.15;margin:10px 0;color:#e5e7eb}
+    .hero .subtitle{font-size:18px;color:#cbd5e1;max-width:720px}
+
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .kpis .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid #273148}
+    .kpis .num{font-size:28px;font-weight:900;color:#e2e8f0}
+    .kpis .lbl{color:#93c5fd}
+
+    /* ============ Sections ============ */
+    section{padding:70px 0}
+    h2{font-size:30px;color:#e2e8f0;margin:0 0 10px}
+    p.lead{color:#cbd5e1;margin:0 0 26px}
+
+    .features{grid-template-columns:repeat(3,1fr)}
+    .feature .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#0b2a5a;color:#93c5fd;margin-bottom:10px}
+
+    .process{grid-template-columns:repeat(4,1fr)}
+    .step{position:relative}
+    .step .step-num{position:absolute;top:-10px;inset-inline-start:-10px;background:#1e293b;color:#93c5fd;border:1px solid #334155;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800}
+
+    .pricing{grid-template-columns:repeat(3,1fr)}
+    .price-card{position:relative}
+    .price{font-size:40px;font-weight:900;color:#e2e8f0}
+    .price small{font-size:14px;color:#93c5fd}
+    .price-card.highlight{outline:2px solid var(--brand);}
+
+    .testimonials{grid-template-columns:repeat(3,1fr)}
+    .quote{font-style:italic;color:#e2e8f0}
+
+    .faq details{background:var(--surface);border:1px solid #273148;border-radius:14px;padding:16px}
+    .faq summary{cursor:pointer;font-weight:700;color:#e2e8f0}
+    .faq p{color:#cbd5e1}
+
+    .bio{grid-template-columns:1.2fr .8fr}
+    .bio .photo{min-height:240px;border-radius:18px;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #273148}
+
+    /* ============ Footer ============ */
+    footer{padding:30px 0;border-top:1px solid #202838;color:#94a3b8}
+
+    /* ============ Floating WhatsApp Button ============ */
+    .whatsapp{position:fixed;inset-inline-end:18px;inset-block-end:18px;background:#25d366;color:#081;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;font-weight:800;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:60}
+    .whatsapp:hover{filter:brightness(1.05);transform:translateY(-1px)}
+
+    /* ============ Accessibility Panel ============ */
+    .a11y-btn{position:fixed;inset-inline-end:18px;inset-block-end:80px;background:#111827;border:1px solid #273148;color:#e5e7eb;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:60}
+    .a11y-panel{position:fixed;inset-inline-end:18px;inset-block-end:136px;background:var(--surface);border:1px solid #273148;border-radius:16px;padding:14px;display:none;min-width:220px;z-index:60}
+    .a11y-panel.open{display:block}
+    .a11y-panel button{width:100%;margin:6px 0;padding:10px;border-radius:10px;background:#0b1a33;color:#dbeafe;border:1px solid #1e3a8a}
+
+    /* ============ Forms ============ */
+    form{display:grid;gap:12px}
+    input,textarea,select{background:#0b1a33;border:1px solid #1e3a8a;color:#e5e7eb;padding:12px;border-radius:12px}
+    input:focus,textarea:focus,select:focus{outline:2px solid var(--ring);}
+    label{font-weight:700;color:#cbd5e1}
+    .hint{font-size:12px;color:#94a3b8}
+
+    /* ============ Responsive ============ */
+    @media (max-width:1000px){
+      .kpis,.features,.process,.pricing,.testimonials,.bio{grid-template-columns:1fr}
+      .nav nav{display:none}
+      .hero{padding:70px 0}
+    }
+  </style>
+  <script>
+    // Simple analytics-free copy link
+    function waLink(msg="היי, אשמח לקבל הצעת מחיר ל- EazyA"){
+      const phone = "972547925652"; // ישראל בלי ה-0
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      window.open(url,'_blank');
+    }
+
+    // Contact form (no backend) => opens WhatsApp prefilled, validates minimal fields
+    function sendInquiry(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const type = document.getElementById('type').value;
+      const details = document.getElementById('details').value.trim();
+      if(!name || !details){
+        alert('נא למלא שם ותיאור קצר כדי שנוכל לסייע');
+        return;
+      }
+      const msg = `היי, אני ${name}.\nסוג עבודה: ${type}.\nפרטים: ${details}`;
+      waLink(msg);
+    }
+
+    // Accessibility
+    let fontScale = 1;
+    function setScale(s){
+      fontScale = Math.min(1.4, Math.max(0.85, s));
+      document.documentElement.style.fontSize = (fontScale*100)+"%";
+    }
+    function toggleTheme(){
+      document.body.classList.toggle('light');
+    }
+    function resetA11y(){
+      fontScale=1;document.documentElement.style.fontSize='100%';
+      document.body.classList.remove('light');
+    }
+    function toggleA11y(){
+      document.querySelector('.a11y-panel').classList.toggle('open');
+    }
+
+    // Fake counters animation
+    document.addEventListener('DOMContentLoaded',()=>{
+      const nums = document.querySelectorAll('[data-count]');
+      nums.forEach(el=>{
+        const target = +el.dataset.count;
+        let n=0; const step = Math.max(1, Math.floor(target/60));
+        const t = setInterval(()=>{ n+=step; el.textContent = n.toLocaleString('he-IL'); if(n>=target){el.textContent=target.toLocaleString('he-IL'); clearInterval(t);} },30);
+      })
+    })
+  </script>
+</head>
+<body>
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp" href="javascript:waLink()" aria-label="צ'אט בווצאפ">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.52 3.48A11.77 11.77 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.09 1.52 5.81L0 24l6.34-1.66A11.93 11.93 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.21-1.26-6.23-3.48-8.52Z"/><path d="M17.5 14.5c-.5.5-1.5 1-2 1s-2-.5-3.5-2-2-3-2-3.5 0-1.5.5-2 .5-1 1.5-1 1.5 0 2 .5"/></svg>
+    צ'אט מהיר
+  </a>
+
+  <!-- Accessibility -->
+  <button class="a11y-btn" onclick="toggleA11y()" aria-label="אפשרויות נגישות">
+    <span aria-hidden>👤</span>
+  </button>
+  <div class="a11y-panel card">
+    <strong style="color:#e2e8f0">נגישות</strong>
+    <button onclick="setScale(fontScale+0.1)">הגדל טקסט</button>
+    <button onclick="setScale(fontScale-0.1)">הקטן טקסט</button>
+    <button onclick="toggleTheme()">מצב יום/לילה</button>
+    <button onclick="resetA11y()">איפוס</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <div>
+          <div style="color:#e5e7eb;font-weight:900">EazyA</div>
+          <div class="muted" style="font-size:12px">עבודות • סיכומים • בגרויות</div>
+        </div>
+      </div>
+      <nav aria-label="ניווט ראשי">
+        <a href="#about">עלינו</a>
+        <a href="#services">שירותים</a>
+        <a href="#process">איך זה עובד</a>
+        <a href="#pricing">מחירון</a>
+        <a href="#faq">שאלות נפוצות</a>
+        <a href="#contact" class="btn pill" style="padding:8px 14px">דברו איתי</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">חדש בישראל — כתיבה חכמה בפיקוח אנושי</span>
+      <h1 class="title">עבודות, סיכומים ומטלות לבגרויות — <span style="color:#60a5fa">מהר</span>, <span style="color:#34d399">מדויק</span> ו<span style="color:#fbbf24">אמין</span>.</h1>
+      <p class="subtitle">ב-EazyA אני משלב בינה מלאכותית מתקדמת יחד עם עריכה אנושית קפדנית, כדי שת קבלו תוצאה איכותית, מקורית ומותאמת להנחיות בית הספר או התיכון. כל זה עם ליווי צמוד בווצאפ.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="javascript:waLink('היי, אשמח להתחיל עבודה/סיכום ל-...')">התחלת שיחה בווצאפ</a>
+        <a class="btn secondary" href="#pricing">צפו במחירון</a>
+      </div>
+
+      <div class="grid kpis" style="margin-top:34px">
+        <div class="card center">
+          <div class="num" data-count="1700">0</div>
+          <div class="lbl">מסמכים שנמסרו</div>
+        </div>
+        <div class="card center">
+          <div class="num" data-count="320">0</div>
+          <div class="lbl">לקוחות מרוצים</div>
+        </div>
+        <div class="card center">
+          <div class="num" data-count="96">0</div>
+          <div class="lbl">שעות ממוצעות לאספקה</div>
+        </div>
+        <div class="card center">
+          <div class="num" data-count="4.9">0</div>
+          <div class="lbl">דירוג ממוצע</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Bio -->
+  <section id="about">
+    <div class="container grid bio">
+      <div>
+        <h2>מי אני — הסיפור מאחורי EazyA</h2>
+        <p class="lead">אני אביעוז, יזם של תוכן חכם. התחלתי לעזור לחברים עם סיכומים ועבודות עוד לפני מהפכת ה-AI. עם הזמן הבנתי שאפשר לשלב דיוק טכני של מכונה עם שיקול דעת אנושי — וככה נולד EazyA.</p>
+        <p>החזון שלי פשוט: <strong>להפוך את הלמידה לקלה, נגישה ואפקטיבית</strong>. אני עובד בשקיפות מלאה: מגדיר ציפיות, זמני אספקה, רמת עומק, ודרישות בית הספר. כל מסמך עובר בדיקת איכות, בדיקת מקוריות, התאמה לסגנון הכתיבה שלך, ופורמט נקי להדפסה או שליחה.</p>
+        <p>ערכים שמובילים אותי: אמינות, דיסקרטיות, זמינות גבוהה ויחס אישי. יש מישהו בצד השני שמקשיב — ומספק.</p>
+        <div style="margin-top:12px">
+          <span class="badge">חזון</span>
+          <span class="muted">למידה נגישה • תוצאות איכותיות • שקיפות מלאה</span>
+        </div>
+      </div>
+      <div class="photo card center" aria-hidden="true" style="display:grid;place-items:center">
+        <div>
+          <div style="font-size:64px">🧠📚</div>
+          <div class="muted">AI + עריכה אנושית</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>מה אני מציע</h2>
+      <p class="lead">שירותים ממוקדים לתלמידי תיכון — עם תוצרים ברורים ועמידה בזמנים.</p>
+      <div class="grid features">
+        <div class="card feature">
+          <div class="icon">📝</div>
+          <h3 style="color:#e2e8f0;margin:6px 0">עבודות לבגרות</h3>
+          <p class="muted">עבודות חקר, מטלות בית, עבודות הגשה לפי הנחיות משרד החינוך/המורה, כולל מקורות, ביבליוגרפיה ופורמט APA/MLA לפי צורך.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">📖</div>
+          <h3 style="color:#e2e8f0;margin:6px 0">סיכומים מדויקים</h3>
+          <p class="muted">סיכומי שיעור וסיכומי ספרים מובְנים בכותרות, נקודות מפתח, תרשימי זרימה וטבלאות — מוכנים להדפסה.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🔍</div>
+          <h3 style="color:#e2e8f0;margin:6px 0">בדיקה ושיפור</h3>
+          <p class="muted">הגהה, שכתוב, שדרוג ניסוחים, בדיקת מקוריות ואחוזי דמיון, והכנה להגשה עם הערות לשיפור.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <h2>איך זה עובד?</h2>
+      <p class="lead">תהליך קצר ושקוף — כדי שתדעו בדיוק איפה זה עומד.</p>
+      <div class="grid process">
+        <div class="card step">
+          <div class="step-num">1</div>
+          <h4 style="color:#e2e8f0;margin-top:0">אפיון מהיר</h4>
+          <p class="muted">שולחים בווצאפ נושא, היקף מילים/עמודים, דדליין, והנחיות המורה.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">2</div>
+          <h4 style="color:#e2e8f0;margin-top:0">תמחור שקוף</h4>
+          <p class="muted">מקבלים הצעה הוגנת עם פירוט שלבי העבודה והזמנים.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">3</div>
+          <h4 style="color:#e2e8f0;margin-top:0">יצירה ובקרה</h4>
+          <p class="muted">ייצור בעזרת AI + עריכה אנושית, בדיקת מקוריות והתאמה להנחיות.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">4</div>
+          <h4 style="color:#e2e8f0;margin-top:0">מסירה ותיקונים</h4>
+          <p class="muted">מקבלים קובץ סופי (Word/PDF) + סבב תיקונים קצר ללא עלות.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2>מחירון הוגן</h2>
+      <p class="lead">מחיר נקבע לפי היקף, רמת עומק ודחיפות. להלן טווחים מקובלים:</p>
+      <div class="grid pricing">
+        <div class="card price-card">
+          <h3 style="color:#e2e8f0;margin-top:0">סיכום קצר</h3>
+          <div class="price">₪149 <small>/ עד 2 עמודים</small></div>
+          <ul class="muted">
+            <li>מבנה נקודות + כותרות</li>
+            <li>קובץ PDF/Word</li>
+            <li>זמן אספקה: עד 48 שעות</li>
+          </ul>
+          <a class="btn pill" href="javascript:waLink('מעוניין/ת בסיכום קצר')">להתחיל</a>
+        </div>
+        <div class="card price-card highlight">
+          <h3 style="color:#e2e8f0;margin-top:0">עבודת הגשה</h3>
+          <div class="price">₪199 <small>/ 3–8 עמודים</small></div>
+          <ul class="muted">
+            <li>עריכה לשונית + ביבליוגרפיה</li>
+            <li>בדיקת מקוריות</li>
+            <li>סבב תיקונים כלול</li>
+          </ul>
+          <a class="btn pill" href="javascript:waLink('מעוניין/ת בעבודת הגשה')">לבקשת הצעת מחיר</a>
+        </div>
+        <div class="card price-card">
+          <h3 style="color:#e2e8f0;margin-top:0">בגרות / פרויקט גדול</h3>
+          <div class="price">הצעת מחיר אישית</div>
+          <ul class="muted">
+            <li>חלוקה לפרקים + מקורות</li>
+            <li>לוחות זמנים מסודרים</li>
+            <li>ליווי רציף בווצאפ</li>
+          </ul>
+          <a class="btn pill" href="javascript:waLink('יש לי פרויקט גדול/בגרות, אשמח להצעת מחיר')">דברו איתי</a>
+        </div>
+      </div>
+      <p class="hint">*המחירים משקפים טווחים נפוצים ויכולים להשתנות לפי היקף, רמת עומק ודחיפות.</p>
+    </div>
+  </section>
+
+  <!-- Trust / Badges -->
+  <section>
+    <div class="container grid features">
+      <div class="card center">
+        <div class="muted">שקיפות מלאה</div>
+        <div style="font-size:28px">🔎</div>
+        <small class="muted">תמחור לפי היקף ותכולה</small>
+      </div>
+      <div class="card center">
+        <div class="muted">דיסקרטיות</div>
+        <div style="font-size:28px">🛡️</div>
+        <small class="muted">פרטיות מרבית וחיסיון</small>
+      </div>
+      <div class="card center">
+        <div class="muted">עמידה בזמנים</div>
+        <div style="font-size:28px">⏱️</div>
+        <small class="muted">תיאום ציפיות כתוב מראש</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <h2>מה הלקוחות מספרים</h2>
+      <p class="lead">כמה מילים ממי שכבר השתמש בשירות:</p>
+      <div class="grid testimonials">
+        <div class="card">
+          <div class="quote">"קיבלתי סיכום מצוין לבגרות בהיסטוריה. מדויק וברור!"</div>
+          <div class="muted">נועה ג׳, כיתה י"א</div>
+        </div>
+        <div class="card">
+          <div class="quote">"יחס אישי וזמן תגובה מהיר. הציל אותי לפני הדדליין."</div>
+          <div class="muted">דניאל מ׳, י"ב</div>
+        </div>
+        <div class="card">
+          <div class="quote">"עריכה לשונית מדהימה ושמירה על הסגנון שלי. ממליצה!"</div>
+          <div class="muted">שחר ל׳, סטודנטית</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>שאלות נפוצות</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="faq card">
+          <details>
+            <summary>זה חוקי להשתמש בעבודות שנכתבו בעזרת AI?</summary>
+            <p>מותר להיעזר בכלי AI לצורך למידה והכנה. האחריות לשימוש בהתאם למדיניות המוסד החינוכי חלה על הלקוח. אני מספק תוצר מקורי וממליץ להשתמש בו כבסיס ללמידה ולשיפור אישי.</p>
+          </details>
+          <details>
+            <summary>איך מבטיחים מקוריות?</summary>
+            <p>כל מסמך עובר יצירה חכמה ושכתוב אנושי, ובדיקה שאין העתקות ממקורות מוכרים. ניתן לבקש דו"ח דמיון מטול חיצוני לפי צורך.</p>
+          </details>
+          <details>
+            <summary>מה זמני האספקה?</summary>
+            <p>לרוב 24–48 שעות, בהתאם להיקף ולדחיפות. פרויקטים גדולים מקבלים לוח זמנים מפורט מראש.</p>
+          </details>
+        </div>
+        <div class="faq card">
+          <details>
+            <summary>איך משלמים?</summary>
+            <p>ביט/העברה בנקאית/פייבוקס. חשבונית מס/קבלה דיגיטלית תישלח אליכם לאחר התשלום.</p>
+          </details>
+          <details>
+            <summary>אפשר תיקונים?</summary>
+            <p>כן. כל הזמנה כוללת סבב תיקונים קצר אחד שמבוצע עד 48 שעות ממסירת הקובץ.</p>
+          </details>
+          <details>
+            <summary>אילו פורמטים מתקבלים?</summary>
+            <p>Word, PDF, וטבלאות Excel. לפי צורך ניתן לספק גם Google Docs/Slides.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container grid" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <h2>מוכנים להתחיל?</h2>
+        <p class="lead">שלחו לי בווצאפ את פרטי העבודה ונצא לדרך. אפשר גם להשאיר פרטים ואני אחזור אליכם.</p>
+        <form onsubmit="sendInquiry(event)">
+          <div>
+            <label for="name">שם מלא</label>
+            <input id="name" name="name" placeholder="לדוגמה: נועה כהן" required />
+          </div>
+          <div>
+            <label for="type">סוג עבודה</label>
+            <select id="type" name="type">
+              <option>סיכום</option>
+              <option>עבודת הגשה</option>
+              <option>בגרות/פרויקט</option>
+              <option>שכתוב/הגהה</option>
+            </select>
+          </div>
+          <div>
+            <label for="details">פרטים</label>
+            <textarea id="details" name="details" rows="4" placeholder="נושא, היקף עמודים, דדליין והנחיות" required></textarea>
+          </div>
+          <button type="submit" class="btn pill">שליחה מהירה בווצאפ</button>
+          <p class="hint">או שלחו ידנית ל- <strong>054-7925652</strong></p>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="color:#e2e8f0;margin-top:0">פרטי התקשרות</h3>
+        <p class="muted">ווצאפ וזמינות בימים א׳–ה׳ 09:00–22:00, ו׳ עד 14:00.</p>
+        <ul class="muted">
+          <li>📱 <a href="javascript:waLink()">ווצאפ מיידי</a></li>
+          <li>📧 מייל: <a href="mailto:eazya.service@gmail.com">eazya.service@gmail.com</a></li>
+        </ul>
+        <div class="card" style="background:#0b1a33;border:1px dashed #1e3a8a">
+          <strong style="color:#e2e8f0">התחייבות לאמינות</strong>
+          <p class="muted">כל תשלום מגובה במסמך דיגיטלי רשמי והסכמה על מסמך דרישות לפני תחילת העבודה.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div class="muted">© <span id="year"></span> EazyA — כל הזכויות שמורות.</div>
+      <div style="display:flex;gap:14px">
+        <a class="muted" href="#" onclick="alert('מדיניות פרטיות: אין שיתוף נתונים עם צד ג׳. פרטים נשמרים לצורכי התקשרות בלבד.')">מדיניות פרטיות</a>
+        <a class="muted" href="#" onclick="alert('תקנון שירות: התחייבות ללוחות זמנים, סבב תיקונים אחד כלול, והתשלום יבוצע לאחר אישור אפיון ותנאים.')">תקנון שירות</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EazyA",
+    "url": "https://example.com/eazya",
+    "email": "11eazya.service@gmail.com",
+    "sameAs": [
+      "https://wa.me/972547925652"
+    ],
+    "description": "כתיבת עבודות לבגרויות, סיכומים ומטלות בעזרת AI ובקרה אנושית."
+  }</script>
+</body>
+</html>
